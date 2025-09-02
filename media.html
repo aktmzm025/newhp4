@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미디어 - 게임 포털</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="common-auth.js"></script>
+</head>
+<body>
+    <!-- 헤더 네비게이션 -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🎮</span>
+                <span class="logo-text">GAME PORTAL</span>
+            </a>
+            
+            <nav class="nav">
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="game-info.html" class="nav-link">게임정보</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="gacha-shop.html" class="nav-link">가챠샵</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="community.html" class="nav-link">커뮤니티</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="media.html" class="nav-link active">미디어</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="customer-service.html" class="nav-link">고객센터</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="auth-buttons">
+                <a href="#" class="auth-btn login-btn" id="loginBtn">로그인</a>
+                <a href="#" class="auth-btn signup-btn" id="signupBtn">회원가입</a>
+            </div>
+
+            <button class="mobile-menu-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="main">
+        <!-- 페이지 헤더 -->
+        <section class="page-header media-header gradient-media">
+            <div class="container">
+                <div class="page-header-content">
+                    <h1 class="page-title">🎬 미디어</h1>
+                    <p class="page-subtitle">게임의 아름다운 순간들을 감상하세요</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 미디어 컨텐츠 -->
+        <section class="content-section">
+            <div class="container">
+                <!-- 미디어 액션 바 -->
+                <div class="media-action-bar" style="
+                    background: white; 
+                    padding: 1.5rem; 
+                    border-radius: 15px; 
+                    margin-bottom: 2rem; 
+                    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+                    display: flex; 
+                    justify-content: space-between; 
+                    align-items: center; 
+                    flex-wrap: wrap; 
+                    gap: 1rem;
+                ">
+                    <div class="action-buttons" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="window.mediaManager && window.mediaManager.showUploadModal()" style="
+                            background: linear-gradient(45deg, #667eea, #764ba2); 
+                            color: white; 
+                            border: none; 
+                            padding: 0.8rem 1.5rem; 
+                            border-radius: 8px; 
+                            cursor: pointer; 
+                            font-weight: 600;
+                            transition: all 0.3s ease;
+                        ">
+                            📤 미디어 업로드
+                        </button>
+                        <button class="btn btn-secondary" onclick="window.mediaManager && window.mediaManager.showMyMedia()" style="
+                            background: #6c757d; 
+                            color: white; 
+                            border: none; 
+                            padding: 0.8rem 1.5rem; 
+                            border-radius: 8px; 
+                            cursor: pointer; 
+                            font-weight: 600;
+                            transition: all 0.3s ease;
+                        ">
+                            📁 내 미디어
+                        </button>
+                        <button class="btn btn-warning" onclick="window.mediaManager && window.mediaManager.showAdvancedSearch()" style="
+                            background: #ffc107; 
+                            color: #333; 
+                            border: none; 
+                            padding: 0.8rem 1.5rem; 
+                            border-radius: 8px; 
+                            cursor: pointer; 
+                            font-weight: 600;
+                            transition: all 0.3s ease;
+                        ">
+                            🔍 고급 검색
+                        </button>
+                    </div>
+                    <div class="view-options" style="display: flex; gap: 1rem; align-items: center;">
+                        <label style="color: #666; font-weight: 600;">보기:</label>
+                        <select id="viewModeSelect" style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 5px;">
+                            <option value="grid">격자 보기</option>
+                            <option value="list">리스트 보기</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 미디어 탭 -->
+                <div class="media-tabs">
+                    <button class="media-tab active" data-tab="screenshots">스크린샷</button>
+                    <button class="media-tab" data-tab="videos">동영상</button>
+                    <button class="media-tab" data-tab="artwork">아트워크</button>
+                    <button class="media-tab" data-tab="wallpapers">배경화면</button>
+                </div>
+
+                <!-- 스크린샷 섹션 -->
+                <div class="media-section active" id="screenshots">
+                    <h3>📸 게임 스크린샷</h3>
+                    <div class="media-gallery">
+                        <!-- 동적으로 로드됨 -->
+                        <div class="loading-placeholder" style="grid-column: 1/-1; text-align: center; padding: 3rem; color: #666;">
+                            <div class="loading-spinner" style="margin: 0 auto 1rem auto;"></div>
+                            <p>미디어를 불러오는 중...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 동영상 섹션 -->
+                <div class="media-section" id="videos">
+                    <h3>🎥 게임 동영상</h3>
+                    <div class="media-gallery">
+                        <!-- 동적으로 로드됨 -->
+                    </div>
+                </div>
+
+                <!-- 아트워크 섹션 -->
+                <div class="media-section" id="artwork">
+                    <h3>🎨 컨셉 아트워크</h3>
+                    <div class="media-gallery">
+                        <!-- 동적으로 로드됨 -->
+                    </div>
+                </div>
+
+                <!-- 배경화면 섹션 -->
+                <div class="media-section" id="wallpapers">
+                    <h3>🖥️ 공식 배경화면</h3>
+                    <div class="media-gallery">
+                        <!-- 동적으로 로드됨 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>게임 포털</h4>
+                    <p>최고의 게임 경험을 제공합니다</p>
+                </div>
+                <div class="footer-section">
+                    <h4>지원</h4>
+                    <a href="#">FAQ</a>
+                    <a href="customer-service.html">고객센터</a>
+                    <a href="#">버그 신고</a>
+                </div>
+                <div class="footer-section">
+                    <h4>커뮤니티</h4>
+                    <a href="community.html">공식 포럼</a>
+                    <a href="#">디스코드</a>
+                    <a href="#">유튜브</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Game Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript 파일들 -->
+    <script src="media.js"></script>
+    <script>
+        // 레거시 브라우저 지원을 위한 폴리필
+        if (!Element.prototype.matches) {
+            Element.prototype.matches = Element.prototype.msMatchesSelector || Element.prototype.webkitMatchesSelector;
+        }
+
+        if (!Element.prototype.closest) {
+            Element.prototype.closest = function(s) {
+                var el = this;
+                do {
+                    if (Element.prototype.matches.call(el, s)) return el;
+                    el = el.parentElement || el.parentNode;
+                } while (el !== null && el.nodeType === 1);
+                return null;
+            };
+        }
+
+        // CSS 로딩 완료 후 JavaScript 초기화 보장
+        document.addEventListener('DOMContentLoaded', function() {
+            // CSS가 완전히 로드될 때까지 대기
+            if (document.readyState === 'complete') {
+                initializeMediaPage();
+            } else {
+                window.addEventListener('load', initializeMediaPage);
+            }
+        });
+
+        function initializeMediaPage() {
+            // 스타일시트가 로드되었는지 확인
+            const stylesheets = document.querySelectorAll('link[rel="stylesheet"]');
+            let loadedCount = 0;
+            
+            function checkStylesheetsLoaded() {
+                loadedCount++;
+                if (loadedCount === stylesheets.length) {
+                    // 모든 스타일시트가 로드되면 미디어 매니저 초기화
+                    console.log('모든 리소스 로딩 완료, 미디어 페이지 초기화 시작');
+                }
+            }
+
+            stylesheets.forEach(link => {
+                if (link.sheet) {
+                    checkStylesheetsLoaded();
+                } else {
+                    link.addEventListener('load', checkStylesheetsLoaded);
+                    link.addEventListener('error', checkStylesheetsLoaded);
+                }
+            });
+
+            // 스타일시트가 없는 경우 바로 초기화
+            if (stylesheets.length === 0) {
+                checkStylesheetsLoaded();
+            }
+        }
+    </script>
+</body>
+</html>
